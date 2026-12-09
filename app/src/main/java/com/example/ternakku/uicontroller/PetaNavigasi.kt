@@ -1,6 +1,5 @@
 package com.example.ternakku.uicontroller
 
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -10,9 +9,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.ternakku.repositori.AplikasiTernak
+import com.example.ternakku.uicontroller.route.DestinasiEntry
 import com.example.ternakku.uicontroller.route.DestinasiHome
 import com.example.ternakku.uicontroller.route.DestinasiLogin
 import com.example.ternakku.uicontroller.route.DestinasiRegister
+import com.example.ternakku.view.EntryHewanScreen
+import com.example.ternakku.view.HomeScreen
 import com.example.ternakku.view.LoginScreen
 import com.example.ternakku.view.RegisterScreen
 
@@ -35,6 +37,17 @@ fun HostNavigasi(
         else DestinasiLogin.route
     }
 
+    val kembaliKeHome: () -> Unit = {
+        navController.navigate(DestinasiHome.route) {
+            popUpTo(DestinasiHome.route) { inclusive = true }
+        }
+    }
+    val keLogin: () -> Unit = {
+        navController.navigate(DestinasiLogin.route) {
+            popUpTo(0)
+        }
+    }
+
     NavHost(
         navController = navController,
         startDestination = startDestination,
@@ -54,7 +67,14 @@ fun HostNavigasi(
             RegisterScreen(navigateBack = { navController.popBackStack() })
         }
         composable(DestinasiHome.route) {
-            Text("Home (sementara)")   // diganti HomeScreen di langkah 6
+            HomeScreen(
+                navigateToItemEntry = { navController.navigate(DestinasiEntry.route) },
+                navigateToLogin = keLogin,
+                onDetailClick = { /* diisi di langkah 7 */ }
+            )
+        }
+        composable(DestinasiEntry.route) {
+            EntryHewanScreen(navigateBack = kembaliKeHome)
         }
     }
 }
