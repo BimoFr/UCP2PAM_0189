@@ -28,7 +28,9 @@ import com.example.ternakku.uicontroller.route.DestinasiRegister
 import com.example.ternakku.viewmodel.PenyediaViewModel
 import com.example.ternakku.viewmodel.RegisterViewModel
 import kotlinx.coroutines.launch
+import androidx.compose.material3.ExperimentalMaterial3Api
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RegisterScreen(
     navigateBack: () -> Unit,

@@ -26,7 +26,9 @@ import com.example.ternakku.uicontroller.route.DestinasiLogin
 import com.example.ternakku.viewmodel.LoginViewModel
 import com.example.ternakku.viewmodel.PenyediaViewModel
 import kotlinx.coroutines.launch
+import androidx.compose.material3.ExperimentalMaterial3Api
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginScreen(
     navigateToRegister: () -> Unit,
