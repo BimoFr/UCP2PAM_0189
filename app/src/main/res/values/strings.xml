@@ -12,7 +12,7 @@
     <string name="cari">Cari hewan</string>
     <string name="nama">Nama Hewan*</string>
     <string name="jenis">Jenis Hewan*</string>
-    <string name="tanggal_lahir">Tanggal Lahir (YYYY-MM-DD)*</string>
+    <string name="tanggal_lahir">Tanggal Lahir*</string>
     <string name="harga">Harga*</string>
     <string name="status">Status</string>
     <string name="required_field">*Wajib diisi</string>
@@ -31,4 +31,9 @@
     <string name="memproses">Memproses...</string>
     <string name="hint_register">Username minimal 3 karakter tanpa spasi, password minimal 8 karakter</string>
     <string name="registrasi_berhasil">Registrasi berhasil, silakan login</string>
+    <string name="hasil_kosong">Hewan tidak ditemukan</string>
+    <string name="tersedia">Tersedia</string>
+    <string name="terjual">Terjual</string>
+    <string name="ok">OK</string>
+    <string name="batal">Batal</string>
 </resources>
