@@ -39,6 +39,7 @@ fun RegisterScreen(
 ) {
     val coroutineScope = rememberCoroutineScope()
     val context = LocalContext.current
+    val pesanBerhasil = stringResource(R.string.registrasi_berhasil)
     val uiState = viewModel.uiStateRegister
 
     Scaffold(
@@ -91,11 +92,7 @@ fun RegisterScreen(
                 onClick = {
                     coroutineScope.launch {
                         if (viewModel.register()) {
-                            Toast.makeText(
-                                context,
-                                context.getString(R.string.registrasi_berhasil),
-                                Toast.LENGTH_SHORT
-                            ).show()
+                            Toast.makeText(context, pesanBerhasil, Toast.LENGTH_SHORT).show()
                             navigateBack()
                         }
                     }
